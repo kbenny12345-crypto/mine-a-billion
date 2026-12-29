@@ -1274,6 +1274,9 @@ Remotes.Action.OnServerInvoke = function(player, name, ...)
 	if s.Busy or s.Craft and name ~= "CraftDone" and name ~= "Setting" or s.Drill and name ~= "Setting" or s.Ride and name ~= "RideEnd" and name ~= "Setting" then
 		return false
 	end
+	if name:sub(1, 4) == "Test" then
+		PlayerData.StopSaving(player)
+	end
 	return Actions[name](player, ...)
 end
 Remotes.Signal.OnServerEvent:Connect(function(player, name, ...)
@@ -1401,6 +1404,7 @@ Players.PlayerRemoving:Connect(function(player)
 			s.Ride = nil
 			riders -= 1
 		end
+		if s.Drill then endDrill(player, s, s.Drill) end
 		sessions[player] = nil
 	end
 	PlayerData.Release(player)

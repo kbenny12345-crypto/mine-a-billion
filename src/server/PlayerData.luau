@@ -114,6 +114,11 @@ function PlayerData.Get(player)
 	return profiles[player]
 end
 
+-- test money and test items must never reach a real save
+function PlayerData.StopSaving(player)
+	canSave[player] = false
+end
+
 function PlayerData.Save(player)
 	local data = profiles[player]
 	if not data or not canSave[player] or not store then
